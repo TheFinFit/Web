@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FinFit — Insurance Advisory</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --navy: #0d1f3c; --navy-mid: #152d54;
+    --gold: #c9a84c; --gold-light: #e8c96e;
+    --cream: #faf6ef; --white: #ffffff;
+    --gray: #6b7280; --text: #1a1a2e;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text); overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(13,31,60,0.97); backdrop-filter: blur(12px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%; height: 72px;
+    border-bottom: 1px solid rgba(201,168,76,0.25);
+  }
+  .logo { font-family: 'Playfair Display', serif; font-size: 1.7rem; font-weight: 900; color: var(--white); }
+  .logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+  .nav-links a { color: rgba(255,255,255,0.8); text-decoration: none; font-size: 0.9rem; font-weight: 500; letter-spacing: 0.5px; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta { background: var(--gold); color: var(--navy) !important; padding: 0.45rem 1.3rem; border-radius: 4px; font-weight: 600 !important; }
+  .nav-cta:hover { background: var(--gold-light) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 60%, #1e3a6e 100%);
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center; padding: 100px 5% 60px; gap: 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1400&q=80') center/cover no-repeat;
+    opacity: 0.06;
+  }
+  .hero-content { position: relative; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(201,168,76,0.15); border: 1px solid rgba(201,168,76,0.4);
+    color: var(--gold-light); font-size: 0.78rem; font-weight: 600;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 0.4rem 1rem; border-radius: 50px; margin-bottom: 1.5rem;
+  }
+  .hero-badge::before { content: '◆'; font-size: 0.5rem; }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.6rem, 4.5vw, 4rem); font-weight: 900; color: var(--white); line-height: 1.15; margin-bottom: 1.5rem; }
+  .hero h1 em { font-style: normal; color: var(--gold); }
+  .hero p { font-size: 1.05rem; color: rgba(255,255,255,0.7); line-height: 1.75; max-width: 480px; margin-bottom: 2.5rem; }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+  .btn-primary { background: var(--gold); color: var(--navy); padding: 0.9rem 2rem; border-radius: 6px; font-weight: 700; font-size: 0.95rem; text-decoration: none; transition: all 0.2s; border: none; cursor: pointer; }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,168,76,0.3); }
+  .btn-outline { background: transparent; color: var(--white); padding: 0.9rem 2rem; border-radius: 6px; font-weight: 600; font-size: 0.95rem; text-decoration: none; border: 1px solid rgba(255,255,255,0.35); transition: all 0.2s; cursor: pointer; }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+  .hero-contact {
+    display: flex; align-items: center; gap: 0.8rem;
+    background: rgba(255,255,255,0.07); border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 10px; padding: 0.9rem 1.3rem; width: fit-content;
+  }
+  .hero-contact-icon { font-size: 1.3rem; }
+  .hero-contact-label { font-size: 0.72rem; color: rgba(255,255,255,0.5); letter-spacing: 1px; text-transform: uppercase; }
+  .hero-contact-nums { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+  .hero-contact-nums a { color: var(--gold-light); font-weight: 700; font-size: 1rem; text-decoration: none; letter-spacing: 0.5px; }
+  .hero-contact-nums a:hover { color: var(--white); }
+  .hero-img { position: relative; display: flex; justify-content: center; align-items: center; }
+  .hero-img img { width: 100%; max-width: 520px; border-radius: 16px; object-fit: cover; aspect-ratio: 4/3; box-shadow: 0 32px 80px rgba(0,0,0,0.5); border: 2px solid rgba(201,168,76,0.25); position: relative; z-index: 1; }
+  .hero-img-accent { position: absolute; width: 90%; max-width: 480px; aspect-ratio: 4/3; border: 2px solid rgba(201,168,76,0.3); border-radius: 16px; top: 20px; left: calc(50% - 240px + 16px); z-index: 0; }
+
+  /* SECTIONS */
+  section { padding: 90px 5%; }
+  .section-label { display: inline-block; font-size: 0.75rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 3.5vw, 2.8rem); font-weight: 800; color: var(--navy); line-height: 1.2; margin-bottom: 1rem; }
+  .section-sub { font-size: 1.05rem; color: var(--gray); max-width: 580px; line-height: 1.7; margin-bottom: 3rem; }
+
+  /* SERVICES */
+  #services { background: var(--white); }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
+  .service-card { background: var(--cream); border: 1px solid rgba(201,168,76,0.2); border-radius: 14px; padding: 1.8rem; transition: all 0.3s; position: relative; overflow: hidden; }
+  .service-card::before { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--gold), var(--gold-light)); transform: scaleX(0); transform-origin: left; transition: transform 0.3s; }
+  .service-card:hover { transform: translateY(-5px); box-shadow: 0 20px 48px rgba(13,31,60,0.1); border-color: var(--gold); }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-icon { font-size: 2rem; margin-bottom: 1rem; }
+  .service-card h3 { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; color: var(--navy); margin-bottom: 0.3rem; }
+  .service-card p { font-size: 0.86rem; color: var(--gray); line-height: 1.6; }
+
+  /* POSP SECTION */
+  #posp {
+    background: linear-gradient(135deg, var(--navy) 0%, #1a3a6e 100%);
+    position: relative; overflow: hidden;
+  }
+  #posp::before {
+    content: ''; position: absolute; inset: 0;
+    background: url('https://images.unsplash.com/photo-1553729459-efe14ef6055d?w=1400&q=80') center/cover;
+    opacity: 0.05;
+  }
+  .posp-inner { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  #posp .section-title { color: var(--white); }
+  #posp .section-sub { color: rgba(255,255,255,0.65); }
+  .posp-tagline { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.4rem; color: var(--gold-light); margin-bottom: 1.5rem; }
+  .posp-points { display: flex; flex-direction: column; gap: 1.1rem; }
+  .posp-point { display: flex; gap: 1rem; align-items: flex-start; }
+  .pp-icon { width: 38px; height: 38px; min-width: 38px; background: rgba(201,168,76,0.15); border: 1px solid rgba(201,168,76,0.35); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+  .pp-text h4 { color: var(--white); font-size: 0.95rem; font-weight: 600; margin-bottom: 0.15rem; }
+  .pp-text p { color: rgba(255,255,255,0.55); font-size: 0.85rem; line-height: 1.55; }
+  .posp-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(201,168,76,0.3); border-radius: 18px; padding: 2.5rem; }
+  .posp-card-title { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 900; color: var(--gold); margin-bottom: 0.4rem; }
+  .posp-card-sub { color: rgba(255,255,255,0.55); font-size: 0.88rem; margin-bottom: 2rem; line-height: 1.6; }
+  .posp-perks { display: flex; flex-direction: column; gap: 0.85rem; margin-bottom: 2rem; }
+  .perk { display: flex; align-items: flex-start; gap: 0.7rem; color: rgba(255,255,255,0.85); font-size: 0.9rem; line-height: 1.5; }
+  .perk::before { content: '✓'; color: var(--gold); font-weight: 700; font-size: 1rem; margin-top: 0.05rem; flex-shrink: 0; }
+
+  /* PARTNERS */
+  #partners { background: var(--cream); }
+  .partner-categories { display: flex; flex-direction: column; gap: 2rem; }
+  .partner-cat h4 { font-size: 0.75rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 0.9rem; padding-bottom: 0.5rem; border-bottom: 1px solid rgba(201,168,76,0.2); }
+  .partner-logos { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .partner-pill { background: var(--white); border: 1px solid rgba(13,31,60,0.1); border-radius: 6px; padding: 0.45rem 1rem; font-size: 0.85rem; font-weight: 600; color: var(--navy); transition: all 0.2s; }
+  .partner-pill:hover { border-color: var(--gold); background: rgba(201,168,76,0.08); }
+  .partner-more { background: var(--gold); color: var(--navy); border-radius: 6px; padding: 0.45rem 1rem; font-size: 0.85rem; font-weight: 700; }
+
+  /* CALCULATOR */
+  #calculator { background: var(--navy); }
+  #calculator .section-title { color: var(--white); }
+  #calculator .section-sub { color: rgba(255,255,255,0.6); }
+  .agent-badge { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(201,168,76,0.15); border: 1px solid rgba(201,168,76,0.4); color: var(--gold-light); font-size: 0.78rem; font-weight: 600; letter-spacing: 1px; padding: 0.4rem 1rem; border-radius: 50px; margin-bottom: 1.2rem; }
+  .calc-wrapper { max-width: 860px; margin: 0 auto; background: rgba(255,255,255,0.04); border: 1px solid rgba(201,168,76,0.25); border-radius: 20px; overflow: hidden; box-shadow: 0 24px 64px rgba(0,0,0,0.3); }
+  .calc-header { background: rgba(201,168,76,0.12); border-bottom: 1px solid rgba(201,168,76,0.2); padding: 1.6rem 2.5rem; display: flex; align-items: center; gap: 1rem; }
+  .calc-header-icon { width: 44px; height: 44px; background: rgba(201,168,76,0.2); border: 1px solid rgba(201,168,76,0.4); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; }
+  .calc-header h3 { font-family: 'Playfair Display', serif; color: var(--white); font-size: 1.3rem; }
+  .calc-header p { color: rgba(255,255,255,0.5); font-size: 0.82rem; margin-top: 0.1rem; }
+  .calc-body { padding: 2.2rem 2.5rem; }
+  .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.3rem; margin-bottom: 1.5rem; }
+  .calc-field { display: flex; flex-direction: column; gap: 0.4rem; }
+  .calc-field label { font-size: 0.8rem; font-weight: 600; color: rgba(255,255,255,0.7); letter-spacing: 0.3px; display: flex; align-items: center; gap: 0.4rem; }
+  .tip { width: 15px; height: 15px; background: rgba(201,168,76,0.3); color: var(--gold-light); font-size: 0.6rem; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; cursor: help; font-style: normal; }
+  .input-group { display: flex; border: 1.5px solid rgba(255,255,255,0.12); border-radius: 8px; overflow: hidden; background: rgba(255,255,255,0.06); transition: border-color 0.2s; }
+  .input-group:focus-within { border-color: var(--gold); }
+  .input-prefix, .input-suffix { padding: 0.65rem 0.85rem; background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.4); font-size: 0.85rem; font-weight: 600; display: flex; align-items: center; border-right: 1px solid rgba(255,255,255,0.08); }
+  .input-suffix { border-right: none; border-left: 1px solid rgba(255,255,255,0.08); }
+  .input-group input, .input-group select { flex: 1; border: none; outline: none; padding: 0.65rem 0.9rem; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; color: var(--white); background: transparent; }
+  .input-group select { cursor: pointer; }
+  .input-group select option { background: var(--navy); color: var(--white); }
+  .input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+  .calc-actions { display: flex; gap: 1rem; margin-top: 1.5rem; }
+  .calc-btn { flex: 1; padding: 0.9rem; border-radius: 8px; font-family: 'DM Sans', sans-serif; font-size: 0.95rem; font-weight: 700; cursor: pointer; border: none; transition: all 0.2s; }
+  .calc-btn-primary { background: var(--gold); color: var(--navy); }
+  .calc-btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .calc-btn-secondary { background: transparent; color: rgba(255,255,255,0.7); border: 1.5px solid rgba(255,255,255,0.2) !important; }
+  .calc-btn-secondary:hover { border-color: var(--gold) !important; color: var(--gold); }
+  .calc-results { margin-top: 1.8rem; background: rgba(201,168,76,0.08); border: 1px solid rgba(201,168,76,0.25); border-radius: 12px; padding: 2rem; display: none; }
+  .calc-results.visible { display: block; }
+  .results-title { font-size: 0.72rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 1.4rem; }
+  .results-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .result-item { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 1.1rem; }
+  .result-item.highlight { background: rgba(201,168,76,0.12); border-color: rgba(201,168,76,0.35); }
+  .result-label { font-size: 0.75rem; color: rgba(255,255,255,0.5); margin-bottom: 0.4rem; }
+  .result-value { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: var(--white); }
+  .result-item.highlight .result-value { color: var(--gold-light); }
+
+  /* CONTACT */
+  #contact { background: var(--cream); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .contact-info { display: flex; flex-direction: column; gap: 1.2rem; margin-top: 1rem; }
+  .contact-item { display: flex; gap: 1rem; align-items: flex-start; }
+  .contact-icon { width: 44px; height: 44px; min-width: 44px; background: var(--navy); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
+  .contact-item h4 { font-size: 0.82rem; font-weight: 700; color: var(--navy); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.2rem; }
+  .contact-item p { font-size: 0.95rem; color: var(--gray); }
+  .contact-item a { color: var(--navy); text-decoration: none; font-weight: 600; font-size: 1.05rem; }
+  .contact-item a:hover { color: var(--gold); }
+  .contact-img img { width: 100%; border-radius: 14px; aspect-ratio: 4/3; object-fit: cover; box-shadow: 0 16px 48px rgba(13,31,60,0.1); }
+
+  /* FOOTER */
+  footer { background: #080f1e; color: rgba(255,255,255,0.45); padding: 2.5rem 5%; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+  .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 900; color: var(--white); }
+  .footer-logo span { color: var(--gold); }
+  footer p { font-size: 0.82rem; }
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a { color: rgba(255,255,255,0.4); font-size: 0.82rem; text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-contact a { color: var(--gold); font-weight: 600; font-size: 0.9rem; text-decoration: none; }
+
+  @media (max-width: 900px) {
+    .hero, .posp-inner, .contact-grid { grid-template-columns: 1fr; }
+    .hero-img { display: none; }
+    .nav-links { display: none; }
+    .results-grid { grid-template-columns: 1fr 1fr; }
+    .calc-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) { .results-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Fin<span>Fit</span></div>
+  <ul class="nav-links">
+    <li><a href="#services">Insurance Products</a></li>
+    <li><a href="#posp">Become a POSP Agent</a></li>
+    <li><a href="#partners">Our Partners</a></li>
+    <li><a href="#calculator">Calculator</a></li>
+    <li><a href="#contact" class="nav-cta">Call Us</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">Insurance Advisory</div>
+    <h1>Where Life Meets <em>Luxury</em></h1>
+    <p>FinFit helps individuals and families find the right insurance cover — across Life, Health, Motor, General and many more categories. We also help people explore how to earn as a POSP agent alongside their regular job.</p>
+    <div class="hero-btns">
+      <a href="#posp" class="btn-primary">Earn as a POSP Agent</a>
+      <a href="#services" class="btn-outline">Our Services</a>
+    </div>
+    <div class="hero-contact">
+      <div class="hero-contact-icon">📞</div>
+      <div>
+        <div class="hero-contact-label">Call Us</div>
+        <div class="hero-contact-nums">
+          <a href="tel:9137963026">91379 63026</a>
+          <span style="color:rgba(255,255,255,0.3)">/</span>
+          <a href="tel:9137944675">91379 44675</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-img">
+    <div class="hero-img-accent"></div>
+    <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=900&q=85" alt="Insurance advisory" />
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-label">What We Cover</div>
+  <h2 class="section-title">Insurance Products<br>We Can Help With</h2>
+  <p class="section-sub">We can guide you on a wide range of insurance categories — for individuals and businesses alike. Call us and we'll point you in the right direction.</p>
+  <div class="services-grid">
+    <div class="service-card"><div class="service-icon">🛡️</div><h3>Life Insurance</h3><p>Comprehensive life cover solutions for individuals and families.</p></div>
+    <div class="service-card"><div class="service-icon">❤️</div><h3>Health Insurance</h3><p>Medical and health cover for individuals, families, and corporate groups.</p></div>
+    <div class="service-card"><div class="service-icon">🚗</div><h3>Motor Insurance</h3><p>Two-wheeler and four-wheeler insurance for personal and commercial vehicles.</p></div>
+    <div class="service-card"><div class="service-icon">📋</div><h3>General Insurance</h3><p>A broad range of general insurance products for every lifestyle and business need.</p></div>
+    <div class="service-card"><div class="service-icon">🔥</div><h3>Fire Insurance</h3><p>Protection for your property and assets against fire and related risks.</p></div>
+    <div class="service-card"><div class="service-icon">🚢</div><h3>Marine Insurance</h3><p>Coverage for goods and cargo in transit across land, sea, and air.</p></div>
+    <div class="service-card"><div class="service-icon">👥</div><h3>Group Insurance</h3><p>Group cover solutions for employees, associations, and organisations.</p></div>
+    <div class="service-card"><div class="service-icon">⚙️</div><h3>Workmen's Compensation</h3><p>Employer liability and workmen's compensation cover as required by law.</p></div>
+    <div class="service-card"><div class="service-icon">⚖️</div><h3>Liability Insurance</h3><p>Professional and public liability cover for businesses and individuals.</p></div>
+    <div class="service-card"><div class="service-icon">💳</div><h3>Credit Insurance</h3><p>Protect your business from losses due to buyer default or insolvency.</p></div>
+    <div class="service-card"><div class="service-icon">📜</div><h3>Indemnity Insurance</h3><p>Professional indemnity cover for service providers.</p></div>
+    <div class="service-card" style="background:var(--navy); border-color:var(--navy);">
+      <div class="service-icon">➕</div>
+      <h3 style="color:var(--gold);">And Many More</h3>
+      <p style="color:rgba(255,255,255,0.6);">There are many more insurance categories we can help you explore. Call us to find the right cover for your needs.</p>
+    </div>
+  </div>
+</section>
+
+<!-- POSP AGENT -->
+<section id="posp">
+  <div class="posp-inner">
+    <div>
+      <div class="section-label" style="color:var(--gold)">Earn With Us</div>
+      <div class="posp-tagline">Keep your job. Add an income.</div>
+      <h2 class="section-title">Interested in Becoming<br>a POSP Agent?</h2>
+      <p class="section-sub">A POSP (Point of Sales Person) is an IRDAI-certified individual who can sell insurance products alongside their regular job. If you're interested in exploring this path, get in touch with us and we'll guide you through how it works.</p>
+      <div class="posp-points">
+        <div class="posp-point">
+          <div class="pp-icon">💼</div>
+          <div class="pp-text">
+            <h4>Work Alongside Your Regular Job</h4>
+            <p>A POSP license allows you to sell insurance in your spare time without leaving your current career.</p>
+          </div>
+        </div>
+        <div class="posp-point">
+          <div class="pp-icon">💰</div>
+          <div class="pp-text">
+            <h4>Earn Commission on Policies</h4>
+            <p>POSP agents earn commission on every policy sold — across Life, Health, Motor and General Insurance.</p>
+          </div>
+        </div>
+        <div class="posp-point">
+          <div class="pp-icon">🏢</div>
+          <div class="pp-text">
+            <h4>Access Multiple Insurance Products</h4>
+            <p>As a certified POSP, you can offer products from multiple insurers — not just one company.</p>
+          </div>
+        </div>
+        <div class="posp-point">
+          <div class="pp-icon">📋</div>
+          <div class="pp-text">
+            <h4>IRDAI Regulated</h4>
+            <p>The POSP program is governed by IRDAI, India's insurance regulator, making it a legitimate and structured opportunity.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="posp-card">
+      <div class="posp-card-title">What is a POSP Agent?</div>
+      <div class="posp-card-sub">A Point of Sales Person (POSP) is an individual certified under IRDAI guidelines to sell specific insurance products. It's a flexible, legitimate way to earn an additional income without leaving your current job.</div>
+      <div class="posp-perks">
+        <div class="perk">Sell insurance alongside your current salary</div>
+        <div class="perk">Work at your own pace and schedule</div>
+        <div class="perk">Cover Life, Health, Motor &amp; General Insurance</div>
+        <div class="perk">Earn commission on policies you help sell</div>
+        <div class="perk">IRDAI certified and regulated program</div>
+        <div class="perk">No lock-in to a single insurance company</div>
+      </div>
+      <a href="#contact" class="btn-primary" style="display:block; text-align:center;">Call Us to Learn More</a>
+    </div>
+  </div>
+</section>
+
+<!-- INSURANCE TYPES INFO -->
+<section id="partners">
+  <div class="section-label">Insurance Categories</div>
+  <h2 class="section-title">Types of Insurance<br>Available in India</h2>
+  <p class="section-sub">India's insurance market covers a wide range of products across Life, Health, Motor and General categories. Here's an overview of what's available.</p>
+  <div class="partner-categories">
+    <div class="partner-cat">
+      <h4>General Insurance</h4>
+      <div class="partner-logos">
+        <span class="partner-pill">Fire Insurance</span>
+        <span class="partner-pill">Motor Insurance</span>
+        <span class="partner-pill">Marine Insurance</span>
+        <span class="partner-pill">Property Insurance</span>
+        <span class="partner-pill">Liability Insurance</span>
+        <span class="partner-more">+ Many More</span>
+      </div>
+    </div>
+    <div class="partner-cat">
+      <h4>Health Insurance</h4>
+      <div class="partner-logos">
+        <span class="partner-pill">Individual Health Plans</span>
+        <span class="partner-pill">Family Floater Plans</span>
+        <span class="partner-pill">Critical Illness Cover</span>
+        <span class="partner-pill">Group Health Plans</span>
+        <span class="partner-more">+ Many More</span>
+      </div>
+    </div>
+    <div class="partner-cat">
+      <h4>Life Insurance</h4>
+      <div class="partner-logos">
+        <span class="partner-pill">Term Life</span>
+        <span class="partner-pill">Whole Life</span>
+        <span class="partner-pill">Endowment Plans</span>
+        <span class="partner-pill">ULIPs</span>
+        <span class="partner-pill">Pension Plans</span>
+        <span class="partner-more">+ Many More</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULATOR (AGENT FEATURE) -->
+<section id="calculator">
+  <div style="text-align:center; margin-bottom:2.5rem;">
+    <div class="agent-badge">🔐 Agent Tool</div>
+    <h2 class="section-title">Advisor Compound Interest<br>Calculator</h2>
+    <p class="section-sub" style="margin:0 auto; color:rgba(255,255,255,0.6);">An internal tool for FinFit agents to model client investment scenarios with precision.</p>
+  </div>
+  <div class="calc-wrapper">
+    <div class="calc-header">
+      <div class="calc-header-icon">📐</div>
+      <div>
+        <h3>Advanced Compound Interest Calculator</h3>
+        <p>Model growth with periodic deposits, deposit increases, and inflation adjustment</p>
+      </div>
+    </div>
+    <div class="calc-body">
+      <div class="calc-grid">
+        <div class="calc-field">
+          <label>Principal Amount</label>
+          <div class="input-group"><span class="input-prefix">₹</span><input type="number" id="principal" value="100000" min="0" /></div>
+        </div>
+        <div class="calc-field">
+          <label>Periodic Deposit</label>
+          <div class="input-row">
+            <div class="input-group"><span class="input-prefix">₹</span><input type="number" id="deposit" value="5000" min="0" /></div>
+            <div class="input-group"><select id="depositFreq"><option value="365">Daily</option><option value="52">Weekly</option><option value="12" selected>Monthly</option><option value="4">Quarterly</option><option value="2">Semiannually</option><option value="1">Annually</option></select></div>
+          </div>
+        </div>
+        <div class="calc-field">
+          <label>Holding Period (Years)</label>
+          <div class="input-group"><input type="number" id="holdingPeriod" value="20" min="1" /><span class="input-suffix">yrs</span></div>
+        </div>
+        <div class="calc-field">
+          <label>Deposit Period (Years) <em class="tip" title="Must be equal to or less than the holding period.">?</em></label>
+          <div class="input-group"><input type="number" id="depositPeriod" value="20" min="0" /><span class="input-suffix">yrs</span></div>
+        </div>
+        <div class="calc-field">
+          <label>Deposit Increase Each Year</label>
+          <div class="input-row">
+            <div class="input-group"><input type="number" id="depositIncrease" value="0" min="0" step="0.01" /></div>
+            <div class="input-group"><select id="depositIncreaseType"><option value="amount">Amount (₹)</option><option value="percent" selected>Percent (%)</option></select></div>
+          </div>
+        </div>
+        <div class="calc-field">
+          <label>Interest Rate</label>
+          <div class="input-row">
+            <div class="input-group"><input type="number" id="rate" value="8" min="0" step="0.01" /><span class="input-suffix">%</span></div>
+            <div class="input-group"><select id="rateFreq"><option value="365">Daily</option><option value="52">Weekly</option><option value="12">Monthly</option><option value="4">Quarterly</option><option value="2">Semiannually</option><option value="1" selected>Annually</option></select></div>
+          </div>
+        </div>
+        <div class="calc-field">
+          <label>Annual Inflation Rate</label>
+          <div class="input-group"><input type="number" id="inflation" value="4" min="0" step="0.01" /><span class="input-suffix">%</span></div>
+        </div>
+        <div class="calc-field">
+          <label>Compounding Frequency</label>
+          <div class="input-group"><select id="compounding"><option value="365">Daily</option><option value="52">Weekly</option><option value="12" selected>Monthly</option><option value="4">Quarterly</option><option value="2">Semiannually</option><option value="1">Annually</option><option value="0">No Compound</option></select></div>
+        </div>
+      </div>
+      <div class="calc-actions">
+        <button class="calc-btn calc-btn-primary" onclick="calculate()">Calculate</button>
+        <button class="calc-btn calc-btn-secondary" onclick="resetCalc()">Reset</button>
+      </div>
+      <div class="calc-results" id="results">
+        <div class="results-title">Results</div>
+        <div class="results-grid">
+          <div class="result-item"><div class="result-label">Total Principal</div><div class="result-value" id="r-principal">—</div></div>
+          <div class="result-item"><div class="result-label">Total Deposits</div><div class="result-value" id="r-deposits">—</div></div>
+          <div class="result-item"><div class="result-label">Interest Earned</div><div class="result-value" id="r-interest">—</div></div>
+          <div class="result-item highlight"><div class="result-label">Maturity Value</div><div class="result-value" id="r-maturity">—</div></div>
+          <div class="result-item"><div class="result-label">APY (%)</div><div class="result-value" id="r-apy">—</div></div>
+          <div class="result-item"><div class="result-label">Value After Inflation</div><div class="result-value" id="r-inflation">—</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Get In Touch</div>
+  <h2 class="section-title">Contact FinFit</h2>
+  <p class="section-sub">Reach out to our team for insurance advisory or to start your journey as a POSP agent.</p>
+  <div class="contact-grid">
+    <div>
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <h4>Call Us</h4>
+            <p>
+              <a href="tel:9137963026">91379 63026</a><br />
+              <a href="tel:9137944675">91379 44675</a>
+            </p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🧑‍💼</div>
+          <div>
+            <h4>Interested in Becoming a POSP Agent?</h4>
+            <p>Call us to learn more about how the POSP program works and how you can earn alongside your regular job.</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🏢</div>
+          <div>
+            <h4>Insurance for Individuals &amp; Corporates</h4>
+            <p>We handle all kinds of insurance needs. Call us and we'll find the right cover for you.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-img">
+      <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?w=800&q=85" alt="Contact FinFit" />
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Fin<span>Fit</span></div>
+  <p>Insurance Advisory &amp; POSP Information</p>
+  <div class="footer-contact">
+    <a href="tel:9137963026">📞 91379 63026</a> &nbsp;/&nbsp;
+    <a href="tel:9137944675">91379 44675</a>
+  </div>
+  <div class="footer-links">
+    <a href="#services">Services</a>
+    <a href="#posp">Become an Agent</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<script>
+  function fmt(n) { return '₹' + Math.round(n).toLocaleString('en-IN'); }
+  function calculate() {
+    const principal      = parseFloat(document.getElementById('principal').value) || 0;
+    const deposit        = parseFloat(document.getElementById('deposit').value) || 0;
+    const depositFreq    = parseInt(document.getElementById('depositFreq').value);
+    const holdingYears   = parseFloat(document.getElementById('holdingPeriod').value) || 0;
+    const depositYears   = Math.min(parseFloat(document.getElementById('depositPeriod').value) || holdingYears, holdingYears);
+    const depositInc     = parseFloat(document.getElementById('depositIncrease').value) || 0;
+    const depositIncType = document.getElementById('depositIncreaseType').value;
+    const rate           = parseFloat(document.getElementById('rate').value) || 0;
+    const rateFreq       = parseInt(document.getElementById('rateFreq').value);
+    const inflationRate  = parseFloat(document.getElementById('inflation').value) || 0;
+    const compFreq       = parseInt(document.getElementById('compounding').value);
+    const annualRate = rate / 100 * rateFreq;
+    let balance = principal, totalDeposited = 0, currentDeposit = deposit;
+    for (let year = 1; year <= holdingYears; year++) {
+      const inDepositWindow = year <= depositYears;
+      if (year > 1 && inDepositWindow && depositInc > 0)
+        currentDeposit = depositIncType === 'percent' ? currentDeposit * (1 + depositInc / 100) : currentDeposit + depositInc;
+      for (let p = 0; p < depositFreq; p++) {
+        if (inDepositWindow) { balance += currentDeposit; totalDeposited += currentDeposit; }
+        if (compFreq === 0) balance += principal * annualRate * (1 / depositFreq);
+        else balance = balance * Math.pow(1 + annualRate / compFreq, compFreq / depositFreq);
+      }
+    }
+    const maturityValue = balance;
+    const interestEarned = maturityValue - principal - totalDeposited;
+    const apy = compFreq === 0 ? annualRate * 100 : (Math.pow(1 + annualRate / compFreq, compFreq) - 1) * 100;
+    const inflationAdj = maturityValue / Math.pow(1 + inflationRate / 100, holdingYears);
+    document.getElementById('r-principal').textContent = fmt(principal);
+    document.getElementById('r-deposits').textContent  = fmt(totalDeposited);
+    document.getElementById('r-interest').textContent  = fmt(interestEarned);
+    document.getElementById('r-maturity').textContent  = fmt(maturityValue);
+    document.getElementById('r-apy').textContent       = apy.toFixed(4) + '%';
+    document.getElementById('r-inflation').textContent = fmt(inflationAdj);
+    const el = document.getElementById('results');
+    el.classList.add('visible');
+    el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+  function resetCalc() {
+    ['principal','deposit','holdingPeriod','depositPeriod','depositIncrease','rate','inflation'].forEach(id => {
+      document.getElementById(id).value = {principal:100000,deposit:5000,holdingPeriod:20,depositPeriod:20,depositIncrease:0,rate:8,inflation:4}[id];
+    });
+    document.getElementById('depositFreq').value = 12;
+    document.getElementById('depositIncreaseType').value = 'percent';
+    document.getElementById('rateFreq').value = 1;
+    document.getElementById('compounding').value = 12;
+    document.getElementById('results').classList.remove('visible');
+  }
+</script>
+</body>
+</html>
